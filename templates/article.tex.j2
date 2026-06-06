@@ -1,0 +1,243 @@
+% ============================================
+% BRIEFING PDF TEMPLATE
+% iOS-style Editorial Design
+% 
+% Typography:
+% - Display/Headlines: Serif (Times-like, Source Han Serif)
+% - Body: Sans-serif (Helvetica-like, MiSans)
+% ============================================
+
+\documentclass[11pt, a4paper]{article}
+
+% --- Encoding & Fonts ---
+\usepackage{fontspec}
+\usepackage{xeCJK}
+
+\newcommand{\briefingfontdir}{ {{- font_dir | tex_path -}}/}
+
+% Serif for headlines (New York / Times-like)
+\setmainfont{Times New Roman}[
+    Ligatures=TeX,
+    UprightFont=*,
+    BoldFont=* Bold,
+    ItalicFont=* Italic,
+    BoldItalicFont=* Bold Italic
+]
+
+% Sans-serif for body (SF Pro / Helvetica-like)
+\setsansfont{MiSans-Regular.ttf}[
+    Path=\briefingfontdir,
+    Ligatures=TeX,
+    BoldFont=MiSans-Bold.ttf
+]
+
+% CJK fonts
+\setCJKmainfont{SourceHanSerifSC-VF.ttf}[
+    Path=\briefingfontdir
+]
+\setCJKsansfont{MiSans-Regular.ttf}[
+    Path=\briefingfontdir,
+    BoldFont=MiSans-Bold.ttf
+]
+
+% --- Page Layout (iOS-like generous margins) ---
+\usepackage{geometry}
+\geometry{
+    paperwidth=210mm,
+    paperheight=297mm,
+    left=24mm,
+    right=24mm,
+    top=20mm,
+    bottom=28mm,
+    headheight=14pt
+}
+
+% --- Colors (iOS palette) ---
+\usepackage{xcolor}
+\definecolor{ios-bg}{HTML}{FFFFFF}
+\definecolor{ios-text}{HTML}{1C1C1E}
+\definecolor{ios-text-secondary}{HTML}{3A3A3C}
+\definecolor{ios-text-tertiary}{HTML}{8E8E93}
+\definecolor{ios-separator}{HTML}{E5E5EA}
+\definecolor{ios-accent}{HTML}{007AFF}
+\definecolor{ios-highlight}{HTML}{F5F5F3}
+
+% --- Typography ---
+\usepackage{microtype}
+\usepackage{setspace}
+\usepackage{parskip}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.8em}
+
+% Line spacing
+\setstretch{1.5}
+
+% --- Sections (minimal, flat) ---
+\usepackage{titlesec}
+
+\titleformat{\section}
+    {\sffamily\fontsize{13}{16}\selectfont\bfseries\color{ios-text-tertiary}\uppercase}
+    {}
+    {0pt}
+    {}
+    [\vspace{-0.5em}\textcolor{ios-separator}{\rule{\textwidth}{0.4pt}}]
+
+\titleformat{\subsection}
+    {\sffamily\fontsize{11}{14}\selectfont\bfseries\color{ios-text-secondary}}
+    {}
+    {0pt}
+    {}
+
+\titlespacing*{\section}{0pt}{2em}{1em}
+\titlespacing*{\subsection}{0pt}{1.5em}{0.5em}
+
+% --- Lists (minimal) ---
+\usepackage{enumitem}
+\setlist[itemize]{
+    leftmargin=1.5em,
+    itemsep=0.3em,
+    parsep=0pt,
+    topsep=0.5em,
+    label={\color{ios-text-tertiary}\textbullet}
+}
+
+% --- Headers & Footers ---
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Header: Issue number and date
+\fancyhead[L]{\sffamily\fontsize{9}{11}\selectfont\color{ios-text-tertiary}BRIEFING}
+\fancyhead[R]{\sffamily\fontsize{9}{11}\selectfont\color{ios-text-tertiary}ISSUE \#{{ issue_number }}}
+
+% Footer: Page number
+\fancyfoot[C]{\sffamily\fontsize{9}{11}\selectfont\color{ios-text-tertiary}\thepage}
+
+% --- Custom Commands ---
+{% raw %}
+% Topic badge
+\newcommand{\topicbadge}[1]{
+    \sffamily\fontsize{9}{11}\selectfont\bfseries\color{ios-accent}
+    \MakeUppercase{#1}
+}
+
+% Article title (serif display)
+\newcommand{\articletitle}[1]{
+    \rmfamily\fontsize{28}{34}\selectfont\bfseries\color{ios-text}
+    #1
+}
+
+% Article subtitle (serif italic)
+\newcommand{\articlesubtitle}[1]{
+    \rmfamily\fontsize{15}{20}\selectfont\itshape\color{ios-text-secondary}
+    #1
+}
+
+% Meta line
+\newcommand{\metainfo}[1]{
+    \sffamily\fontsize{9}{12}\selectfont\color{ios-text-tertiary}
+    #1
+}
+
+% Section label
+\newcommand{\sectionlabel}[1]{
+    \sffamily\fontsize{8}{10}\selectfont\bfseries\color{ios-text-tertiary}
+    \MakeUppercase{#1}
+}
+
+% Sentence card
+\newcommand{\sentencecard}[6]{
+    \vspace{1em}
+    {\sffamily\fontsize{9}{11}\selectfont\color{ios-text-tertiary}SENTENCE #1}\par\vspace{0.3em}
+    {\rmfamily\fontsize{11}{16}\selectfont\color{ios-text}\hangindent=1em\hangafter=0 #2}\par\vspace{0.5em}
+    {\sffamily\fontsize{10}{14}\selectfont\color{ios-text-secondary}#3}\par\vspace{0.8em}
+    \ifx&#4&\else{\sffamily\fontsize{8}{10}\selectfont\color{ios-text-tertiary}VOCABULARY}\par{\sffamily\fontsize{9}{13}\selectfont\color{ios-text-secondary}#4}\par\vspace{0.5em}\fi
+    \ifx&#5&\else{\sffamily\fontsize{8}{10}\selectfont\color{ios-text-tertiary}STRUCTURE}\par{\sffamily\fontsize{9}{13}\selectfont\color{ios-text-secondary}#5}\par\vspace{0.5em}\fi
+    \ifx&#6&\else{\sffamily\fontsize{8}{10}\selectfont\color{ios-text-tertiary}EXPLANATION}\par{\sffamily\fontsize{9}{13}\selectfont\color{ios-text-secondary}#6}\par\vspace{0.5em}\fi
+    \vspace{0.5em}
+    \textcolor{ios-separator}{\rule{\textwidth}{0.4pt}}
+}
+
+% Word note
+\newcommand{\wordnote}[3]{
+    {\rmfamily\bfseries\color{ios-text}#1}
+    {\sffamily\fontsize{8}{10}\selectfont\color{ios-text-tertiary}#2}
+    {\sffamily\color{ios-text-secondary}#3}
+}
+{% endraw %}
+
+% --- Document ---
+\begin{document}
+\pagecolor{ios-bg}
+\color{ios-text}
+
+% ===== HEADER =====
+\vspace*{1em}
+\begin{center}
+    {\sffamily\fontsize{18}{22}\selectfont\bfseries Briefing}\par\vspace{0.3em}
+    {\sffamily\fontsize{9}{11}\selectfont\color{ios-text-tertiary}%
+     {{ issue.date.strftime('%B %d, %Y') }} \textbullet\ ISSUE \#{{ issue_number }}}%
+\end{center}
+\vspace{1.5em}
+\textcolor{ios-separator}{\rule{\textwidth}{0.4pt}}
+\vspace{1.5em}
+
+% ===== ARTICLE HEADER =====
+\topicbadge{ {{ issue.topic.category | upper }} }
+\vspace{0.8em}
+
+\articletitle{ {{ issue.topic.title | latex }} }
+\vspace{0.5em}
+
+{% if issue.topic.angle %}
+\articlesubtitle{ {{ issue.topic.angle | latex }} }
+\vspace{0.8em}
+{% endif %}
+
+\metainfo{
+    B2 \textbullet\ 
+    {{ word_count }} WORDS \textbullet\ 
+    {{ read_time }} MIN READ
+}
+\vspace{2em}
+
+% ===== ORIGINAL ARTICLE =====
+\sectionlabel{Original}
+\vspace{0.8em}
+
+\rmfamily\fontsize{10.5}{17}\selectfont
+{{ issue.article_markdown | plain_md | latex }}
+
+\vspace{2em}
+\textcolor{ios-separator}{\rule{\textwidth}{0.4pt}}
+\vspace{1.5em}
+
+% ===== TRANSLATION =====
+\sectionlabel{Translation}
+\vspace{0.8em}
+
+\sffamily\fontsize{10}{16}\selectfont\color{ios-text-secondary}
+{{ issue.translation_markdown | plain_md | latex }}
+
+\vspace{2em}
+\textcolor{ios-separator}{\rule{\textwidth}{0.4pt}}
+\vspace{1.5em}
+
+% ===== SENTENCE ANALYSIS =====
+\sectionlabel{Sentence Analysis}
+\vspace{0.8em}
+
+{{ issue.analysis_markdown | plain_md | latex }}
+
+% ===== FOOTER =====
+\vspace{3em}
+\begin{center}
+    \textcolor{ios-separator}{\rule{0.3\textwidth}{0.4pt}}\par\vspace{1em}
+    {\sffamily\fontsize{14}{18}\selectfont\bfseries Briefing}\par\vspace{0.3em}
+    {\sffamily\fontsize{9}{12}\selectfont\color{ios-text-tertiary}Daily English Reading, Refined.}\par\vspace{1em}
+    {\sffamily\fontsize{8}{10}\selectfont\color{ios-text-tertiary}briefing.example.com}
+\end{center}
+
+\end{document}

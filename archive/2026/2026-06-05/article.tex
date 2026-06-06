@@ -1,0 +1,459 @@
+% ============================================
+% BRIEFING PDF TEMPLATE
+% iOS-style Editorial Design
+% 
+% Typography:
+% - Display/Headlines: Serif (Times-like, Source Han Serif)
+% - Body: Sans-serif (Helvetica-like, MiSans)
+% ============================================
+
+\documentclass[11pt, a4paper]{article}
+
+% --- Encoding & Fonts ---
+\usepackage{fontspec}
+\usepackage{xeCJK}
+
+\newcommand{\briefingfontdir}{C:/Users/Admin/Documents/briefing/fonts/}
+
+% Serif for headlines (New York / Times-like)
+\setmainfont{Times New Roman}[
+    Ligatures=TeX,
+    UprightFont=*,
+    BoldFont=* Bold,
+    ItalicFont=* Italic,
+    BoldItalicFont=* Bold Italic
+]
+
+% Sans-serif for body (SF Pro / Helvetica-like)
+\setsansfont{MiSans-Regular.ttf}[
+    Path=\briefingfontdir,
+    Ligatures=TeX,
+    BoldFont=MiSans-Bold.ttf
+]
+
+% CJK fonts
+\setCJKmainfont{SourceHanSerifSC-VF.ttf}[
+    Path=\briefingfontdir
+]
+\setCJKsansfont{MiSans-Regular.ttf}[
+    Path=\briefingfontdir,
+    BoldFont=MiSans-Bold.ttf
+]
+
+% --- Page Layout (iOS-like generous margins) ---
+\usepackage{geometry}
+\geometry{
+    paperwidth=210mm,
+    paperheight=297mm,
+    left=24mm,
+    right=24mm,
+    top=20mm,
+    bottom=28mm,
+    headheight=14pt
+}
+
+% --- Colors (iOS palette) ---
+\usepackage{xcolor}
+\definecolor{ios-bg}{HTML}{FAFAF8}
+\definecolor{ios-text}{HTML}{1C1C1E}
+\definecolor{ios-text-secondary}{HTML}{3A3A3C}
+\definecolor{ios-text-tertiary}{HTML}{8E8E93}
+\definecolor{ios-separator}{HTML}{E5E5EA}
+\definecolor{ios-accent}{HTML}{007AFF}
+\definecolor{ios-highlight}{HTML}{F5F5F3}
+
+% --- Typography ---
+\usepackage{microtype}
+\usepackage{setspace}
+\usepackage{parskip}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.8em}
+
+% Line spacing
+\setstretch{1.5}
+
+% --- Sections (minimal, flat) ---
+\usepackage{titlesec}
+
+\titleformat{\section}
+    {\sffamily\fontsize{13}{16}\selectfont\bfseries\color{ios-text-tertiary}\uppercase}
+    {}
+    {0pt}
+    {}
+    [\vspace{-0.5em}\textcolor{ios-separator}{\rule{\textwidth}{0.4pt}}]
+
+\titleformat{\subsection}
+    {\sffamily\fontsize{11}{14}\selectfont\bfseries\color{ios-text-secondary}}
+    {}
+    {0pt}
+    {}
+
+\titlespacing*{\section}{0pt}{2em}{1em}
+\titlespacing*{\subsection}{0pt}{1.5em}{0.5em}
+
+% --- Lists (minimal) ---
+\usepackage{enumitem}
+\setlist[itemize]{
+    leftmargin=1.5em,
+    itemsep=0.3em,
+    parsep=0pt,
+    topsep=0.5em,
+    label={\color{ios-text-tertiary}\textbullet}
+}
+
+% --- Headers & Footers ---
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Header: Issue number and date
+\fancyhead[L]{\sffamily\fontsize{9}{11}\selectfont\color{ios-text-tertiary}BRIEFING}
+\fancyhead[R]{\sffamily\fontsize{9}{11}\selectfont\color{ios-text-tertiary}ISSUE \#20260605}
+
+% Footer: Page number
+\fancyfoot[C]{\sffamily\fontsize{9}{11}\selectfont\color{ios-text-tertiary}\thepage}
+
+% --- Custom Commands ---
+
+% Topic badge
+\newcommand{\topicbadge}[1]{
+    \sffamily\fontsize{9}{11}\selectfont\bfseries\color{ios-accent}
+    \MakeUppercase{#1}
+}
+
+% Article title (serif display)
+\newcommand{\articletitle}[1]{
+    \rmfamily\fontsize{28}{34}\selectfont\bfseries\color{ios-text}
+    #1
+}
+
+% Article subtitle (serif italic)
+\newcommand{\articlesubtitle}[1]{
+    \rmfamily\fontsize{15}{20}\selectfont\itshape\color{ios-text-secondary}
+    #1
+}
+
+% Meta line
+\newcommand{\metainfo}[1]{
+    \sffamily\fontsize{9}{12}\selectfont\color{ios-text-tertiary}
+    #1
+}
+
+% Section label
+\newcommand{\sectionlabel}[1]{
+    \sffamily\fontsize{8}{10}\selectfont\bfseries\color{ios-text-tertiary}
+    \MakeUppercase{#1}
+}
+
+% Sentence card
+\newcommand{\sentencecard}[6]{
+    \vspace{1em}
+    {\sffamily\fontsize{9}{11}\selectfont\color{ios-text-tertiary}SENTENCE #1}\par\vspace{0.3em}
+    {\rmfamily\fontsize{11}{16}\selectfont\color{ios-text}\hangindent=1em\hangafter=0 #2}\par\vspace{0.5em}
+    {\sffamily\fontsize{10}{14}\selectfont\color{ios-text-secondary}#3}\par\vspace{0.8em}
+    \ifx&#4&\else{\sffamily\fontsize{8}{10}\selectfont\color{ios-text-tertiary}VOCABULARY}\par{\sffamily\fontsize{9}{13}\selectfont\color{ios-text-secondary}#4}\par\vspace{0.5em}\fi
+    \ifx&#5&\else{\sffamily\fontsize{8}{10}\selectfont\color{ios-text-tertiary}STRUCTURE}\par{\sffamily\fontsize{9}{13}\selectfont\color{ios-text-secondary}#5}\par\vspace{0.5em}\fi
+    \ifx&#6&\else{\sffamily\fontsize{8}{10}\selectfont\color{ios-text-tertiary}EXPLANATION}\par{\sffamily\fontsize{9}{13}\selectfont\color{ios-text-secondary}#6}\par\vspace{0.5em}\fi
+    \vspace{0.5em}
+    \textcolor{ios-separator}{\rule{\textwidth}{0.4pt}}
+}
+
+% Word note
+\newcommand{\wordnote}[3]{
+    {\rmfamily\bfseries\color{ios-text}#1}
+    {\sffamily\fontsize{8}{10}\selectfont\color{ios-text-tertiary}#2}
+    {\sffamily\color{ios-text-secondary}#3}
+}
+
+
+% --- Document ---
+\begin{document}
+\pagecolor{ios-bg}
+\color{ios-text}
+
+% ===== HEADER =====
+\vspace*{1em}
+\begin{center}
+    {\sffamily\fontsize{18}{22}\selectfont\bfseries Briefing}\par\vspace{0.3em}
+    {\sffamily\fontsize{9}{11}\selectfont\color{ios-text-tertiary}%
+     June 05, 2026 \textbullet\ ISSUE \#20260605}%
+\end{center}
+\vspace{1.5em}
+\textcolor{ios-separator}{\rule{\textwidth}{0.4pt}}
+\vspace{1.5em}
+
+% ===== ARTICLE HEADER =====
+\topicbadge{ 历史文化 }
+\vspace{0.8em}
+
+\articletitle{ A letter kept in a museum drawer }
+\vspace{0.5em}
+
+
+\articlesubtitle{ 普通人的记录如何成为历史的一部分 }
+\vspace{0.8em}
+
+
+\metainfo{
+    B2 \textbullet\ 
+    181 WORDS \textbullet\ 
+    4 MIN READ
+}
+\vspace{2em}
+
+% ===== ORIGINAL ARTICLE =====
+\sectionlabel{Original}
+\vspace{0.8em}
+
+\rmfamily\fontsize{11}{17}\selectfont
+A letter kept in a museum drawer
+
+On a cloudy morning in June, a teacher asked her students to look at a new rule on the classroom wall. It said that every group must leave one chair empty during discussion. At first, the students thought the rule was strange. A chair was useful, and an empty chair seemed like a waste of space.
+
+The teacher did not explain it immediately. She asked them to begin their work and notice what happened. Soon, one quiet student moved closer to the empty chair and joined a group that had already started. No one had to stand up or ask others to move. Later, another student used the empty chair to place a book that everyone needed to see.
+
+By the end of the lesson, the class understood the point. A small rule can make room for people who arrive late, speak softly, or need time to decide. Fairness is not only a big word in a law book. Sometimes it is a simple space kept open before anyone asks for it.
+
+2026-06-05 · 历史文化
+
+\vspace{2em}
+\textcolor{ios-separator}{\rule{\textwidth}{0.4pt}}
+\vspace{1.5em}
+
+% ===== TRANSLATION =====
+\sectionlabel{Translation}
+\vspace{0.8em}
+
+\sffamily\fontsize{10}{16}\selectfont\color{ios-text-secondary}
+全文翻译
+
+A letter kept in a museum drawer
+
+六月一个多云的早晨，一位老师让学生看教室墙上的一条新规则：每个小组讨论时，都必须留出一把空椅子。起初，学生觉得这条规则很奇怪。椅子本来是有用的，空着一把似乎是在浪费空间。
+
+老师没有立刻解释。她让学生先开始讨论，并观察会发生什么。很快，一个平时不太说话的学生靠近那把空椅子，加入了一个已经开始讨论的小组。没有人需要站起来，也没有人需要请别人挪位置。后来，另一个学生又用那把空椅子放了一本大家都需要看的书。
+
+课程结束时，全班明白了这条规则的意义。一个小小的规则，可以为迟到的人、说话轻的人，或者需要时间做决定的人留下位置。公平不只是法律书里的大词。有时候，它是在别人开口之前，就提前留出的一点空间。
+
+\vspace{2em}
+\textcolor{ios-separator}{\rule{\textwidth}{0.4pt}}
+\vspace{1.5em}
+
+% ===== SENTENCE ANALYSIS =====
+\sectionlabel{Sentence Analysis}
+\vspace{0.8em}
+
+逐句解析
+
+第1句
+
+原句
+
+On a cloudy morning in June, a teacher asked her students to look at a new rule on the classroom wall.
+
+全句手译
+
+请在真实 LLM 接入后生成自然中文手译；当前为开发占位。
+
+词汇注释
+- 关注句中承载动作和逻辑关系的词，而不是孤立背单词。
+
+结构切分
+- 先找主干，再看时间、地点、原因或补充说明。
+
+结构解读
+
+这一句的阅读重点是理解作者如何推进信息：先交代场景，再说明动作或结果。不要急着逐词翻译，先判断句子在段落中的功能。
+
+第2句
+
+原句
+
+It said that every group must leave one chair empty during discussion.
+
+全句手译
+
+请在真实 LLM 接入后生成自然中文手译；当前为开发占位。
+
+词汇注释
+- 关注句中承载动作和逻辑关系的词，而不是孤立背单词。
+
+结构切分
+- 先找主干，再看时间、地点、原因或补充说明。
+
+结构解读
+
+这一句的阅读重点是理解作者如何推进信息：先交代场景，再说明动作或结果。不要急着逐词翻译，先判断句子在段落中的功能。
+
+第3句
+
+原句
+
+At first, the students thought the rule was strange.
+
+全句手译
+
+请在真实 LLM 接入后生成自然中文手译；当前为开发占位。
+
+词汇注释
+- 关注句中承载动作和逻辑关系的词，而不是孤立背单词。
+
+结构切分
+- 先找主干，再看时间、地点、原因或补充说明。
+
+结构解读
+
+这一句的阅读重点是理解作者如何推进信息：先交代场景，再说明动作或结果。不要急着逐词翻译，先判断句子在段落中的功能。
+
+第4句
+
+原句
+
+A chair was useful, and an empty chair seemed like a waste of space.
+
+全句手译
+
+请在真实 LLM 接入后生成自然中文手译；当前为开发占位。
+
+词汇注释
+- 关注句中承载动作和逻辑关系的词，而不是孤立背单词。
+
+结构切分
+- 先找主干，再看时间、地点、原因或补充说明。
+
+结构解读
+
+这一句的阅读重点是理解作者如何推进信息：先交代场景，再说明动作或结果。不要急着逐词翻译，先判断句子在段落中的功能。
+
+第5句
+
+原句
+
+The teacher did not explain it immediately.
+
+全句手译
+
+请在真实 LLM 接入后生成自然中文手译；当前为开发占位。
+
+词汇注释
+- 关注句中承载动作和逻辑关系的词，而不是孤立背单词。
+
+结构切分
+- 先找主干，再看时间、地点、原因或补充说明。
+
+结构解读
+
+这一句的阅读重点是理解作者如何推进信息：先交代场景，再说明动作或结果。不要急着逐词翻译，先判断句子在段落中的功能。
+
+第6句
+
+原句
+
+She asked them to begin their work and notice what happened.
+
+全句手译
+
+请在真实 LLM 接入后生成自然中文手译；当前为开发占位。
+
+词汇注释
+- 关注句中承载动作和逻辑关系的词，而不是孤立背单词。
+
+结构切分
+- 先找主干，再看时间、地点、原因或补充说明。
+
+结构解读
+
+这一句的阅读重点是理解作者如何推进信息：先交代场景，再说明动作或结果。不要急着逐词翻译，先判断句子在段落中的功能。
+
+第7句
+
+原句
+
+Soon, one quiet student moved closer to the empty chair and joined a group that had already started.
+
+全句手译
+
+请在真实 LLM 接入后生成自然中文手译；当前为开发占位。
+
+词汇注释
+- 关注句中承载动作和逻辑关系的词，而不是孤立背单词。
+
+结构切分
+- 先找主干，再看时间、地点、原因或补充说明。
+
+结构解读
+
+这一句的阅读重点是理解作者如何推进信息：先交代场景，再说明动作或结果。不要急着逐词翻译，先判断句子在段落中的功能。
+
+第8句
+
+原句
+
+No one had to stand up or ask others to move.
+
+全句手译
+
+请在真实 LLM 接入后生成自然中文手译；当前为开发占位。
+
+词汇注释
+- 关注句中承载动作和逻辑关系的词，而不是孤立背单词。
+
+结构切分
+- 先找主干，再看时间、地点、原因或补充说明。
+
+结构解读
+
+这一句的阅读重点是理解作者如何推进信息：先交代场景，再说明动作或结果。不要急着逐词翻译，先判断句子在段落中的功能。
+
+第9句
+
+原句
+
+Later, another student used the empty chair to place a book that everyone needed to see.
+
+全句手译
+
+请在真实 LLM 接入后生成自然中文手译；当前为开发占位。
+
+词汇注释
+- 关注句中承载动作和逻辑关系的词，而不是孤立背单词。
+
+结构切分
+- 先找主干，再看时间、地点、原因或补充说明。
+
+结构解读
+
+这一句的阅读重点是理解作者如何推进信息：先交代场景，再说明动作或结果。不要急着逐词翻译，先判断句子在段落中的功能。
+
+第10句
+
+原句
+
+By the end of the lesson, the class understood the point.
+
+全句手译
+
+请在真实 LLM 接入后生成自然中文手译；当前为开发占位。
+
+词汇注释
+- 关注句中承载动作和逻辑关系的词，而不是孤立背单词。
+
+结构切分
+- 先找主干，再看时间、地点、原因或补充说明。
+
+结构解读
+
+这一句的阅读重点是理解作者如何推进信息：先交代场景，再说明动作或结果。不要急着逐词翻译，先判断句子在段落中的功能。
+
+% ===== FOOTER =====
+\vspace{3em}
+\begin{center}
+    \textcolor{ios-separator}{\rule{0.3\textwidth}{0.4pt}}\par\vspace{1em}
+    {\sffamily\fontsize{14}{18}\selectfont\bfseries Briefing}\par\vspace{0.3em}
+    {\sffamily\fontsize{9}{12}\selectfont\color{ios-text-tertiary}Daily English Reading, Refined.}\par\vspace{1em}
+    {\sffamily\fontsize{8}{10}\selectfont\color{ios-text-tertiary}briefing.example.com}
+\end{center}
+
+\end{document}

@@ -1,0 +1,33 @@
+[app]
+name = "Briefing"
+timezone = "Asia/Shanghai"
+base_url = "http://localhost:5173"
+
+[content]
+level = "stable-intermediate"
+min_words = 150
+max_words = 250
+style = "New Concept English, BBC clarity, Apple calm"
+
+[paths]
+prompts = "prompts"
+examples = "examples"
+templates = "templates"
+branding = "branding"
+archive = "archive"
+workspace = "workspace"
+
+[llm]
+provider = "mock"
+model = "gpt-5"
+
+[pdf]
+engine = "xelatex"
+enabled = true
+
+[mail]
+provider = "smtp"
+enabled = false
+from_email = "Briefing <briefing@example.com>"
+subscribers = []
+
